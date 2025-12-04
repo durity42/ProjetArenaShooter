@@ -7,23 +7,25 @@ DECLARE_SCRIPT(AttackScript, ScriptFlag::Start | ScriptFlag::Update)
 private:
     Geometry* bulletGeo = GeometryFactory::LoadGeometry("res/Exemple/SUZANNE.obj");
     Texture* bulletTex = new Texture("res/Exemple/TexturesTest.jpg");
-	float ShootCooldown = 1.0f;
+	float ShootCooldown = 0.75f;
 
 public:
     void Start()
     {
-        ShootCooldown = 1.0f;
+        ShootCooldown = 0.75f;
     }
     void Update()
     {
-        if (ShootCooldown <= 0.0f) {
+        if (ShootCooldown <= 0.0f) 
+        {
             GameObject* obj = m_pOwner;
             Scene* scene = const_cast<Scene*>(obj->GetScene());
             GameObject& BulletObject = GameObject::Create(*scene);
-            BulletObject.transform.SetWorldPosition({ obj->transform.GetWorldPosition().x * obj->transform.GetWorldRotation().GetX() + 1.0f
-                ,obj->transform.GetWorldPosition().y * obj->transform.GetWorldRotation().GetY() + 1.0f
-                ,obj->transform.GetWorldPosition().z * obj->transform.GetWorldRotation().GetZ() + 1.0f 
+            BulletObject.transform.SetWorldPosition({ obj->transform.GetLocalPosition().x * obj->transform.GetLocalRotation().GetX() + 1.0f
+                ,obj->transform.GetLocalPosition().y * obj->transform.GetLocalRotation().GetY()
+                ,obj->transform.GetLocalPosition().z * obj->transform.GetLocalRotation().GetZ() + -7.0f
                 });
+
             BulletObject.transform.SetWorldRotation(obj->transform.GetWorldRotation());
             MeshRenderer* pWeaponRenderer = BulletObject.AddComponent<MeshRenderer>();
             pWeaponRenderer->SetGeometry(bulletGeo);
@@ -37,7 +39,7 @@ public:
             bullet->AddShoot();
             bullet->SetOwner(obj);
             RessourcesManager::AddEntities(bullet);
-			ShootCooldown = 1.0f;
+			ShootCooldown = 0.75f;
 		} 
         ShootCooldown -= GameManager::DeltaTime();
         

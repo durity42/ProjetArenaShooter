@@ -14,28 +14,37 @@ void Update()
 {
     gce::LockMouseCursor();
     GameObject* obj = m_pOwner;
-    if (GetKey(Keyboard::Z)) {
+    if (GetKey(Keyboard::Z)) 
+    {
         obj->transform.WorldTranslate(obj->transform.GetLocalForward() * 2 * GameManager::DeltaTime());
     }
-    if (GetKey(Keyboard::S)) {
+    if (GetKey(Keyboard::S)) 
+    {
         obj->transform.WorldTranslate(obj->transform.GetLocalForward() * (-2) * GameManager::DeltaTime());
     }
-    if (GetKey(Keyboard::Q)) {
+    if (GetKey(Keyboard::Q))
+    {
         obj->transform.WorldTranslate(obj->transform.GetLocalRight() * (-2) * GameManager::DeltaTime());
     }
-    if (GetKey(Keyboard::D)) {
+    if (GetKey(Keyboard::D))
+    {
         obj->transform.WorldTranslate(obj->transform.GetLocalRight() * 2 * GameManager::DeltaTime());
     }
-    if (GetKey(Keyboard::SPACE)) {
+    if (GetKey(Keyboard::SPACE)) 
+    {
         obj->GetComponent<PhysicComponent>()->SetGravityScale(-2.0);
     }
-    if (GetKey(Keyboard::LCTRL)) {
+    if (GetKey(Keyboard::LCTRL))
+    {
         obj->GetComponent<PhysicComponent>()->SetGravityScale(2.0);
     }
-    if (GetKey(Keyboard::W)) {
+    if (GetKey(Keyboard::W))
+    {
         obj->GetComponent<PhysicComponent>()->SetGravityScale(0.0);
     }
-if (GetButtonDown(Mouse::LEFT)) {
+
+if (GetButtonDown(Mouse::LEFT)) 
+{
 		GameObject* obj = m_pOwner;
 		Scene* scene = const_cast<Scene*>(obj->GetScene());
 		GameObject& BulletObject = GameObject::Create(*scene);
@@ -54,13 +63,20 @@ if (GetButtonDown(Mouse::LEFT)) {
         bullet->SetOwner(obj);
         RessourcesManager::AddEntities(bullet);
 		lastBullet = bullet;
-	}
-	if (GetButtonDown(Mouse::RIGHT)) {
-		if (lastBullet == nullptr) return;
+}
+
+	if (GetButtonDown(Mouse::RIGHT)) 
+    {
+        if (lastBullet == nullptr)
+        {
+            return;
+        }
+
 		MeshRenderer* pWeaponRenderer = lastBullet->GetGameObject()->GetComponent<MeshRenderer>();
 		pWeaponRenderer->SetGeometry(SHAPES.CUBE);
 		lastBullet->DeleteShoot();
 	}
+
     gce::WindowParam windowParam = GameManager::GetWindowParam();
     gce::Vector2i32 const center = { windowParam.width / 2, windowParam.height / 2 };
     gce::Vector2i32 const currentPos = GetMousePosition();
@@ -85,7 +101,8 @@ if (GetButtonDown(Mouse::LEFT)) {
 
 END_SCRIPT
 
-Player::Player(GameObject* obj, float spd) : Entity(obj, spd) {
+Player::Player(GameObject* obj, float spd) : Entity(obj, spd)
+{
     MeshRenderer* pPlayerRenderer = obj->AddComponent<MeshRenderer>();
     pPlayerRenderer->SetGeometry(SHAPES.CUBE);
     Texture* pPlayerTexture = new Texture("res/Exemple/TexturesTest.jpg");
